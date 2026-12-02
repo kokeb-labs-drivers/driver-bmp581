@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: MIT
+// Copyright (c) 2026 The driver-bmp581 authors
 /**
  * @file bmp581_basic_example.cpp
  * @brief Initialise the BMP581 from the menuconfig values and log a forced measurement twice a

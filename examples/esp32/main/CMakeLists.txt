@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2026 The driver-bmp581 authors
 # BMP581 ESP32 examples: main component. The app source comes from app_config.yml through build_app.sh.
 if(NOT DEFINED APP_TYPE)
     if(CMAKE_CURRENT_SOURCE_DIR STREQUAL CMAKE_SOURCE_DIR)

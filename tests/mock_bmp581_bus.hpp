@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: MIT
+// Copyright (c) 2026 The driver-bmp581 authors
 /**
  * @file mock_bmp581_bus.hpp
  * @brief I2C and SPI mock ports over the register model, with fault injection. The transaction

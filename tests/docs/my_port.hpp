@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: MIT
+// Copyright (c) 2026 The driver-bmp581 authors
 /**
  * @file my_port.hpp
  * @brief The I2C and SPI ports shown on the Quickstart and Porting pages, compiled by the host

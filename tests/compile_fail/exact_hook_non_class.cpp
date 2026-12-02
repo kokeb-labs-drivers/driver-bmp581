@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: MIT
+// Copyright (c) 2026 The driver-bmp581 authors
 /**
  * @file exact_hook_non_class.cpp
  * @brief Must NOT compile: `detail::ExactHook` matches hooks of a port class only, so a non-class

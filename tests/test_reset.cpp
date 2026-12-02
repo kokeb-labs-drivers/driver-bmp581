@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: MIT
+// Copyright (c) 2026 The driver-bmp581 authors
 /**
  * @file test_reset.cpp
  * @brief A power-on reset mid-session is always found, confirmed before the driver acts, and

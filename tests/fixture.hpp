@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: MIT
+// Copyright (c) 2026 The driver-bmp581 authors
 /**
  * @file fixture.hpp
  * @brief A port and a driver over the register model, and helpers shared by the host tests.

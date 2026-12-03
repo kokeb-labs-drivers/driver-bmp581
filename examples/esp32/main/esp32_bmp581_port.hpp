@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: MIT
+// Copyright (c) 2026 The driver-bmp581 authors
 /**
  * @file esp32_bmp581_port.hpp
  * @brief ESP-IDF port for the BMP581 driver: i2c_master for the bus, esp_rom delays and ESP_LOG

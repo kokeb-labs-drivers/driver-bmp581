@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: MIT
+// Copyright (c) 2026 The driver-bmp581 authors
 /**
  * @file test_version.cpp
  * @brief The version getters follow the generated bmp581_version.h, so they cannot drift from

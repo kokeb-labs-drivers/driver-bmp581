@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: MIT
+// Copyright (c) 2026 The driver-bmp581 authors
 /**
  * @file host_bmp581_port.hpp
  * @brief The host port: the driver's bus hooks over a simulated BMP581, so the example runs on any

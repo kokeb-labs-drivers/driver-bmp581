@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2026 The driver-bmp581 authors
 # =============================================================================
 # Fuzz targets (docs/testing.md, "Fuzz tests")
 # =============================================================================

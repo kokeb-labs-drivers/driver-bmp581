@@ -22,7 +22,21 @@ namespace bmp581::detail {
  * @brief Reached only when a `_u8`, `_u16` or `_u32` literal does not fit its type: it is never
  * defined and not `constexpr`, so the constant evaluation fails and the build names it.
  */
+#if defined(__clang__) && (__clang_major__ < 14)
+// Clang 13, the declared compiler floor, does not evaluate a call of a consteval function that is
+// an argument in a template member, and then fails to link. On that compiler the literal operators
+// are constexpr: a value that does not fit is still a compile error wherever the literal is a
+// constant expression, and traps where it is not.
+inline void LiteralOutOfRange() noexcept {
+  __builtin_trap();
+}
+/// The keyword of the literal operators below: `constexpr` here.
+#define BMP581_LITERAL_EVAL constexpr
+#else
 void LiteralOutOfRange() noexcept;
+/// The keyword of the literal operators below: `consteval` here.
+#define BMP581_LITERAL_EVAL consteval
+#endif
 
 /**
  * @brief An integer constant of type `uint8_t`, for an argument whose parameter is `uint8_t`
@@ -30,7 +44,7 @@ void LiteralOutOfRange() noexcept;
  * @param v The literal's value.
  * @return `v` as `uint8_t`.
  */
-consteval std::uint8_t operator""_u8(unsigned long long v) noexcept {
+BMP581_LITERAL_EVAL std::uint8_t operator""_u8(unsigned long long v) noexcept {
   if (v > 0xFFULL) {
     LiteralOutOfRange();
   }
@@ -42,7 +56,7 @@ consteval std::uint8_t operator""_u8(unsigned long long v) noexcept {
  * @param v The literal's value.
  * @return `v` as `uint16_t`.
  */
-consteval std::uint16_t operator""_u16(unsigned long long v) noexcept {
+BMP581_LITERAL_EVAL std::uint16_t operator""_u16(unsigned long long v) noexcept {
   if (v > 0xFFFFULL) {
     LiteralOutOfRange();
   }
@@ -55,12 +69,13 @@ consteval std::uint16_t operator""_u16(unsigned long long v) noexcept {
  * @param v The literal's value.
  * @return `v` as `uint32_t`.
  */
-consteval std::uint32_t operator""_u32(unsigned long long v) noexcept {
+BMP581_LITERAL_EVAL std::uint32_t operator""_u32(unsigned long long v) noexcept {
   if (v > 0xFFFF'FFFFULL) {
     LiteralOutOfRange();
   }
   return static_cast<std::uint32_t>(v);
 }
+#undef BMP581_LITERAL_EVAL
 
 /**
  * @brief Matches a port hook against exactly one signature, `R(Args...) noexcept`, as a member

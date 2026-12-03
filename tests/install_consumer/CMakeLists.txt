@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2026 The driver-bmp581 authors
 # A project outside the source tree that uses only the installed package:
 # find_package(bmp581) and bmp581::bmp581. Run by tests/check_install.cmake.
 cmake_minimum_required(VERSION 3.16)

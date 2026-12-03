@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: MIT
+// Copyright (c) 2026 The driver-bmp581 authors
 /**
  * @file test_timing.cpp
  * @brief The readings the datasheet leaves open, each offered by a model knob: how late

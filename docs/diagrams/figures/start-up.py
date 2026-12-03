@@ -1,3 +1,6 @@
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2026 The driver-bmp581 authors
+
 """What EnsureInitialized() does, step by step, and the error each failing step returns.
 
 Reads: Top to bottom on the left, the steps of the first EnsureInitialized() call; once it has succeeded a later call

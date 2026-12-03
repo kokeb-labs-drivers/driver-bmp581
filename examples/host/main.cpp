@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: MIT
+// Copyright (c) 2026 The driver-bmp581 authors
 /**
  * @file main.cpp
  * @brief The BMP581 driver on your PC: initialise a simulated chip, take forced measurements, then

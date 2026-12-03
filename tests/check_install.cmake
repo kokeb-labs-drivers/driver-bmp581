@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2026 The driver-bmp581 authors
 # Installs the package from BUILD_DIR into a scratch prefix, then configures, builds and runs
 # tests/install_consumer against that prefix only. Fails if a header the public headers include (the .ipp, the
 # generated version header) is not installed, or if the exported target is not bmp581::bmp581.

@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: MIT
+// Copyright (c) 2026 The driver-bmp581 authors
 /**
  * @file test_errors.cpp
  * @brief The `Error` enum follows the standard, and its values are returned by real calls.

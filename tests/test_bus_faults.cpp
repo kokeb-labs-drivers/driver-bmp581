@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: MIT
+// Copyright (c) 2026 The driver-bmp581 authors
 /**
  * @file test_bus_faults.cpp
  * @brief Stuck, floating, looped-back and deaf lines, NACKs, lost acknowledgements, dropped

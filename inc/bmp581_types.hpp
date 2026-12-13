@@ -2,7 +2,7 @@
  * @file bmp581_types.hpp
  * @brief Public types of the BMP581 driver: errors, `Result<T>`, configuration, measurements and
  * the datasheet's timing and range constants.
- * @copyright Copyright (c) 2026 The driver-bmp581 authors. SPDX-License-Identifier: MIT
+ * @copyright Copyright (c) 2026 Kokeb Labs. SPDX-License-Identifier: MIT
  *
  * @details
  * Everything here is plain data with no platform dependency, so handlers, tests and tools can

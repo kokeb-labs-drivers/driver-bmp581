@@ -1,7 +1,7 @@
 /**
  * @file bmp581.hpp
  * @brief BMP581 driver: the one header to include.
- * @copyright Copyright (c) 2026 The driver-bmp581 authors. SPDX-License-Identifier: MIT
+ * @copyright Copyright (c) 2026 Kokeb Labs. SPDX-License-Identifier: MIT
  *
  * @details
  * `bmp581::BMP581<Port>` drives one Bosch BMP581 barometric pressure and temperature sensor through

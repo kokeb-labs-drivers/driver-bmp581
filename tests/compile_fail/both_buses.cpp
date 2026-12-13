@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: MIT
-// Copyright (c) 2026 The driver-bmp581 authors
+// Copyright (c) 2026 Kokeb Labs
 /**
  * @file both_buses.cpp
  * @brief Must NOT compile: a port that is both an I2C and an SPI port leaves the framing

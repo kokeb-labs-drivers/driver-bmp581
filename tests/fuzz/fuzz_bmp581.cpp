@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: MIT
-// Copyright (c) 2026 The driver-bmp581 authors
+// Copyright (c) 2026 Kokeb Labs
 /**
  * @file fuzz_bmp581.cpp
  * @brief Fuzz target: the driver over a bus and a chip whose behaviour the fuzzer controls, with

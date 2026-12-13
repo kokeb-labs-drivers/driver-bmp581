@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: MIT
-// Copyright (c) 2026 The driver-bmp581 authors
+// Copyright (c) 2026 Kokeb Labs
 /**
  * @file checked_config_invalid.cpp
  * @brief Must NOT compile: a CheckedConfig built from a configuration that Validate() rejects fails

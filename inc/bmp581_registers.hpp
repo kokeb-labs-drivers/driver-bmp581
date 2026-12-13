@@ -1,7 +1,7 @@
 /**
  * @file bmp581_registers.hpp
  * @brief BMP581 register map: addresses, bit fields and reset values (datasheet section 7).
- * @copyright Copyright (c) 2026 The driver-bmp581 authors. SPDX-License-Identifier: MIT
+ * @copyright Copyright (c) 2026 Kokeb Labs. SPDX-License-Identifier: MIT
  *
  * @details
  * Registers are 8 bits wide with 7-bit addresses. A read burst increments the address with every

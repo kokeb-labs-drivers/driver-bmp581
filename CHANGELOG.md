@@ -13,6 +13,8 @@ version bump (a minor bump before 1.0).
 
 ### Changed
 
+- **plan-driver skill: the driver stands on its own.** The plan no longer surveys kb-core or proposes
+  concepts to it; section 5 lists what the driver asks of its own port and board instead.
 - The repository moved to kokeb-labs-drivers; URLs follow.
 - Takes driver-template #45: `tools/preflight.sh --container` also runs the ESP32 example builds and the MISRA scan, and
   the host tests accept the GCC 10 floor.

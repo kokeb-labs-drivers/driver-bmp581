@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: MIT
-# Copyright (c) 2026 The driver-bmp581 authors
+# Copyright (c) 2026 Kokeb Labs
 
 """What EnsureInitialized() does, step by step, and the error each failing step returns.
 

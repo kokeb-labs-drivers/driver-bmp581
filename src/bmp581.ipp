@@ -1,7 +1,7 @@
 /**
  * @file bmp581.ipp
  * @brief BMP581 driver implementation, included by `bmp581.hpp`.
- * @copyright Copyright (c) 2026 The driver-bmp581 authors. SPDX-License-Identifier: MIT
+ * @copyright Copyright (c) 2026 Kokeb Labs. SPDX-License-Identifier: MIT
  *
  * Section, table and figure numbers refer to the Bosch BMP581 datasheet, document
  * BST-BMP581-DS004-13, revision 1.13.

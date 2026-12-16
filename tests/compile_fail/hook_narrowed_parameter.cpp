@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: MIT
-// Copyright (c) 2026 The driver-bmp581 authors
+// Copyright (c) 2026 Kokeb Labs
 /**
  * @file hook_narrowed_parameter.cpp
  * @brief Must NOT compile: a WriteRead hook with a narrower length would truncate reads, so the

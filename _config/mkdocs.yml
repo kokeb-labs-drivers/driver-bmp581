@@ -15,7 +15,7 @@ site_name: BMP581 Driver
 site_description: >-
   C++20 driver for the Bosch BMP581 barometric pressure and temperature sensor on I2C and SPI.
 repo_url: https://github.com/kokeb-labs-drivers/driver-bmp581
-copyright: Copyright (c) 2026 The driver-bmp581 authors
+copyright: Copyright (c) 2026 Kokeb Labs
 docs_dir: ../docs
 # Repository knowledge pages, managed by the template: read in the repository, linked from the skills, not in the site.
 not_in_nav: |

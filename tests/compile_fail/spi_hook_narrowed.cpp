@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: MIT
-// Copyright (c) 2026 The driver-bmp581 authors
+// Copyright (c) 2026 Kokeb Labs
 /**
  * @file spi_hook_narrowed.cpp
  * @brief Must NOT compile: an SPI Transfer hook with a narrower length would truncate a FIFO burst,

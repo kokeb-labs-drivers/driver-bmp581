@@ -12,7 +12,7 @@ description: "C++20 driver for the Bosch BMP581 barometric pressure and temperat
 include_root: null
 org: "kokeb-labs-drivers"
 repo: "driver-bmp581"
-author: "The driver-bmp581 authors"
+author: "Kokeb Labs"
 license: "MIT"
 datasheet: "https://www.bosch-sensortec.com/media/boschsensortec/downloads/datasheets/bst-bmp581-ds004.pdf"
 platforms: [host, esp32]

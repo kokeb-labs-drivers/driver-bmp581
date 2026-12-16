@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: MIT
-// Copyright (c) 2026 The driver-bmp581 authors
+// Copyright (c) 2026 Kokeb Labs
 /**
  * @file mock_bmp581.hpp
  * @brief A register model of the BMP581, written from the datasheet without the driver's headers

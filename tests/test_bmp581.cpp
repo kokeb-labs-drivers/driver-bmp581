@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: MIT
-// Copyright (c) 2026 The driver-bmp581 authors
+// Copyright (c) 2026 Kokeb Labs
 /**
  * @file test_bmp581.cpp
  * @brief Lifecycle, configuration, measurement, FIFO and diagnostics over the register model, on

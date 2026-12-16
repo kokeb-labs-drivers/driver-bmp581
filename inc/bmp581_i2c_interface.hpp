@@ -3,7 +3,7 @@
  * @file bmp581_i2c_interface.hpp
  * @brief The I2C port of the BMP581 driver: the CRTP base, the `I2cPort` concept, the bus
  * requirements and the register framing.
- * @copyright Copyright (c) 2026 The driver-bmp581 authors. SPDX-License-Identifier: MIT
+ * @copyright Copyright (c) 2026 Kokeb Labs. SPDX-License-Identifier: MIT
  *
  * @details
  * The driver never calls an SDK. On I2C it calls hooks on a class you derive from

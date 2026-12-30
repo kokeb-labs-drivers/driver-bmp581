@@ -116,7 +116,8 @@ The same file also builds without libFuzzer as `fuzz_replay_fuzz_bmp581`, and CT
 `invalid-argument-after-check` (an argument refused after a pending check had sent a read),
 `reset-hidden-by-failed-sequence` (a reset and a corrupt INT_STATUS read inside a failing configuration sequence,
 now a restart), `reset-and-disturbed-read-in-one-call` (a reset covered by the sequence's own writes, now found
-by the marker),
+by the marker), `marker-and-por-reads-disturbed` (the same with the marker read and the por disturbed too: a marker
+that does not read back now fails the sequence),
 `sentinel-rewritten-then-setter` (after such a call the next setter wrote before it read the por;
 setters now read INT_STATUS first, and the whole configuration decides a por the sentinel contradicts) and
 `por-on-soft-reset`

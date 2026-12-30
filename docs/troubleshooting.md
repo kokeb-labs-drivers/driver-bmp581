@@ -46,7 +46,8 @@ load; a power cycle may clear it, a repeated one means a damaged part.
 
 A configuration register read back differently from what was written. A single one points at noise on the bus:
 retry. Every time, on the same register, points at a port that corrupts writes, or at a chip outside standby (the
-driver always writes in standby, section 4.3.8).
+driver always writes in standby, section 4.3.8). It is also returned when the reset marker in NVM_DATA does not read
+back after the configuration: call `EnsureInitialized()`, which starts from the soft reset.
 
 ## SetPowerMode or EnsureInitialized returns ConfigRejected
 

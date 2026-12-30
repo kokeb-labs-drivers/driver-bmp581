@@ -76,7 +76,7 @@
 
 
     
-  <link rel="stylesheet" href="../assets/kokeb/kokeb.css">
+  <link rel="stylesheet" href="../assets/kokeb/kokeb.css"><link rel="stylesheet" href="../assets/kokeb/kb-learn.css">
 
     
       
@@ -1270,7 +1270,8 @@ load; a power cycle may clear it, a repeated one means a damaged part.</p>
 <h2 id="ensureinitialized-or-applyconfig-returns-writemismatch">EnsureInitialized or ApplyConfig returns WriteMismatch<a class="headerlink" href="#ensureinitialized-or-applyconfig-returns-writemismatch" title="Permanent link">&para;</a></h2>
 <p>A configuration register read back differently from what was written. A single one points at noise on the bus:
 retry. Every time, on the same register, points at a port that corrupts writes, or at a chip outside standby (the
-driver always writes in standby, section 4.3.8).</p>
+driver always writes in standby, section 4.3.8). It is also returned when the reset marker in NVM_DATA does not read
+back after the configuration: call <code>EnsureInitialized()</code>, which starts from the soft reset.</p>
 <h2 id="setpowermode-or-ensureinitialized-returns-configrejected">SetPowerMode or EnsureInitialized returns ConfigRejected<a class="headerlink" href="#setpowermode-or-ensureinitialized-returns-configrejected" title="Permanent link">&para;</a></h2>
 <p>Normal mode with a data rate the chip does not accept for the oversampling (table 7): OSR_EFF.odr_is_valid still
 read 0 at the deadline (t_startup_deep, 4 ms, polled every 0.5 ms), and the chip would measure with its own
@@ -1427,7 +1428,7 @@ IIR filter (<code>pressure_iir</code>, <code>iir_to_data_registers</code>) and c
   
       <script src="../assets/javascripts/bundle.c21346df.min.js"></script>
       
-    <script>
+    <script defer src="../assets/kokeb/kb-learn.js"></script><script>
     (function () {
       function fix() {
         var buttons = document.querySelectorAll(".md-version__current");

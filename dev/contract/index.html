@@ -76,7 +76,7 @@
 
 
     
-  <link rel="stylesheet" href="../assets/kokeb/kokeb.css">
+  <link rel="stylesheet" href="../assets/kokeb/kokeb.css"><link rel="stylesheet" href="../assets/kokeb/kb-learn.css">
 
     
       
@@ -1150,10 +1150,11 @@ and a driver that did not notice would keep reading the old data or write its ca
     and the sentinel is read again: the sequence has not written OSR_CONFIG yet, so a reset between the call's
     check and the new marker still shows.</li>
 <li>The sequence itself does not write NVM_DATA, so 0x00 0x00 at its read-back is a reset during it, even when
-    the sequence's own OSR_CONFIG write covered the sentinel.</li>
+    the sequence's own OSR_CONFIG write covered the sentinel. Two reads that show neither that nor the marker
+    are <code>WriteMismatch</code>: the driver cannot rule a reset out, so it is uninitialised and starts again.</li>
 <li>The decision on a por the sentinel contradicts uses the marker only while it is fresh; otherwise the
     configuration alone decides.</li>
-<li>Any value other than the marker or 0x00 0x00 is the marker lost, never a reset.</li>
+<li>Any value other than the marker or 0x00 0x00 is the marker lost, never reported as a reset.</li>
 <li><strong>The evidence.</strong> Every INT_STATUS read (data reads, polls, <code>ReadInterruptStatus()</code>, a raw read) is checked for
   por; the data registers at their reset value are evidence too. Each runs the reset check: OSR_CONFIG, ODR_CONFIG
   and OSR_EFF in one read.</li>
@@ -1491,7 +1492,7 @@ in <a href="../examples/"><code>examples/esp32</code></a> is an example, not par
   
       <script src="../assets/javascripts/bundle.c21346df.min.js"></script>
       
-    <script>
+    <script defer src="../assets/kokeb/kb-learn.js"></script><script>
     (function () {
       function fix() {
         var buttons = document.querySelectorAll(".md-version__current");

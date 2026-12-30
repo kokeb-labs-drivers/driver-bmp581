@@ -491,6 +491,11 @@ Result<void> BMP581<Port>::readBackConfig(const Config& config) noexcept {
   if (cleared.value) {
     return fail(markReset(), "bmp581: the chip reset during configuration");
   }
+  if (!marker_fresh_) {
+    // Neither read showed the marker. No NVM download can have reached it during the sequence, so
+    // it is a reset seen through a disturbed read, or a line too noisy to tell: never Ok.
+    return fail(Error::WriteMismatch, "bmp581: the reset marker did not read back");
+  }
   return Result<void>::Success();
 }
 

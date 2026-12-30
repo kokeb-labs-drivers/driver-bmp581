@@ -276,6 +276,30 @@ TEST_CASE("A reset during ApplyConfig() whose por read is disturbed is still fou
   }
 }
 
+TEST_CASE("A reset during ApplyConfig() is found with both marker reads and the por disturbed") {
+  // As above, with three disturbed reads in a row: the marker read back twice (neither 0x00 0x00
+  // nor the marker) and INT_STATUS losing its por. No read shows the reset, but the marker did not
+  // read back, so the sequence fails and the driver starts again from the soft reset.
+  constexpr int kFirstWrite = 7; // OSR_CONFIG and the rest: INT_CONFIG is written at index 6
+  constexpr int kMarkerRead = 20;
+  for (int k = kFirstWrite; k < 16; ++k) {
+    Rig<MinimalPort> r;
+    r.Chip().reset_busy_us = 0;
+    r.Chip().nvm_boot_us = 0;
+    r.Chip().deep_standby_drops_writes = false;
+    REQUIRE(r.Start());
+    const int first = r.Next();
+    r.Bus().reset_before = first + k;
+    r.Bus().corrupt_read = first + kMarkerRead;
+    r.Bus().corrupt_reads = 3;
+    r.Bus().corrupt_mask = chip::kPor >> 2U; // shifted to the por on the third read
+    CHECK(!r.sensor.ApplyConfig(Config{}).ok());
+    REQUIRE(r.Chip().resets == 2);
+    CHECK(!r.sensor.IsInitialized());
+    CHECK(r.Start());
+  }
+}
+
 /// A started driver whose chip measured from deep standby with the NVM download reaching NVM_DATA:
 /// the marker is gone, and no reset happened.
 /// What the NVM download may leave in NVM_DATA: the reset value (an unprogrammed word), another

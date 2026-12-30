@@ -11,6 +11,13 @@ version bump (a minor bump before 1.0).
 - Declares its hardware level in `driver.yml` (`hardware.level: H0`, host model only) and in the README badge; nothing
   in this driver is verified on a chip.
 
+### Fixed
+
+- `ApplyConfig()` and `EnsureInitialized()` could return `Ok` after a power-on reset in the middle of the configuration
+  sequence when the marker read-back and the INT_STATUS read were both disturbed; the driver then wrote to a reset
+  chip. A marker that does not read back now fails the sequence with `WriteMismatch` and the driver starts again.
+  Found by fuzzing.
+
 ### Changed
 
 - **plan-driver skill: the driver stands on its own.** The plan no longer surveys kb-core or proposes

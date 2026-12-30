@@ -33,9 +33,9 @@
  * - nothing is written over a reset chip: no write but a standby or the soft reset lands on it,
  *   except in a call during which the reset happened or a read was tampered with, and in
  *   `EnsureInitialized()`, which starts from a soft reset by design;
- * - after a call in which the chip reset and a read was disturbed, the call's own writes may have
- *   restored what a reset check reads while the disturbed read hid the por: the two reset promises
- *   are then skipped until the next `Ok` `EnsureInitialized()`, which checks them again.
+ * - both reset promises hold on the call after one in which the chip reset and reads were
+ *   disturbed: the marker in NVM_DATA shows the reset that the call's own writes hid, and a marker
+ *   that does not read back fails the call.
  *
  * The bus can also let 2 ms pass before a transfer (a pre-empted caller), the chip may answer at
  * once after a reset or stay silent for its boot time, and on SPI the first frame after a reset

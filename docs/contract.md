@@ -74,10 +74,11 @@ and a driver that did not notice would keep reading the old data or write its ca
     and the sentinel is read again: the sequence has not written OSR_CONFIG yet, so a reset between the call's
     check and the new marker still shows.
   - The sequence itself does not write NVM_DATA, so 0x00 0x00 at its read-back is a reset during it, even when
-    the sequence's own OSR_CONFIG write covered the sentinel.
+    the sequence's own OSR_CONFIG write covered the sentinel. Two reads that show neither that nor the marker
+    are `WriteMismatch`: the driver cannot rule a reset out, so it is uninitialised and starts again.
   - The decision on a por the sentinel contradicts uses the marker only while it is fresh; otherwise the
     configuration alone decides.
-  - Any value other than the marker or 0x00 0x00 is the marker lost, never a reset.
+  - Any value other than the marker or 0x00 0x00 is the marker lost, never reported as a reset.
 - **The evidence.** Every INT_STATUS read (data reads, polls, `ReadInterruptStatus()`, a raw read) is checked for
   por; the data registers at their reset value are evidence too. Each runs the reset check: OSR_CONFIG, ODR_CONFIG
   and OSR_EFF in one read.

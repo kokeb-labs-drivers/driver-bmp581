@@ -6,6 +6,11 @@ version bump (a minor bump before 1.0).
 
 ## [Unreleased]
 
+### Breaking
+
+- A `Log()` hook with the wrong parameters is a compile error. It was taken for a missing hook and never called. A
+  port with such a member under a hook's name must correct its signature or rename it.
+
 ### Added
 
 - Declares its hardware level in `driver.yml` (`hardware.level: H0`, host model only) and in the README badge; nothing

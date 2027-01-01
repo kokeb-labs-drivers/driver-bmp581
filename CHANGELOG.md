@@ -25,6 +25,8 @@ version bump (a minor bump before 1.0).
 
 ### Changed
 
+- The ESP32 examples build with espidf-tools v1.1.0, which takes ESP-IDF v5.5.7 (Mbed TLS 3.6.8 security fixes) instead
+  of the moving `release/v5.5`; the CI container has the same commit.
 - **plan-driver skill: the driver stands on its own.** The plan no longer surveys kb-core or proposes
   concepts to it; section 5 lists what the driver asks of its own port and board instead.
 - The repository moved to kokeb-labs-drivers; URLs follow.
